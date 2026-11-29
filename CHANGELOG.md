@@ -1,8 +1,24 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/mini-games` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-11-29
+
+### Changed
+
+- The package requires `tilttek/game-engine` `^0.1.1@dev`, whose `Contract\SeedDisclosure` `DailySeedDisclosure`
+  implements.
+
+### Security
+
+- `DailySeedDisclosure`, the `SeedDisclosure` of the engine's `Tables`: the log of a daily table, whose seed every
+  player of the day shares, is refused to every reader of the tables until its day is over — an endpoint that shows
+  the logs of finished tables included —, where only `DailyGames::finishedLog()` refused it. A player who finished the
+  game of the day early could otherwise read its seed and every draw of the tables still played that day.
 
 ## 0.1.0-alpha - 2026-11-26
 
