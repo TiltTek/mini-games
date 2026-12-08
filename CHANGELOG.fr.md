@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=df70398b3b4fab4c116f901ec26b3c147e38a0448f30a16e9c818046f2d02bfd -->
+<!-- phil-dev source-sha256=334a33119805f64567b46e0b3f685eb1ce39f24d1975a4224915ed5a540e607e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `tilttek/mini-games` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.1.2-alpha.
+
+### Modifié
+
+- `DailySeedDisclosure` sans moment lit l'horloge globale de Symfony, `Clock::get()`, et non plus celle du système : un
+  test qui la fige par `ClockSensitiveTrait::mockTime()` fige aussi la divulgation. `symfony/clock` est requis.
+
+## 0.1.1-alpha - 2026-11-29
+
+### Modifié
+
+- Le paquet requiert `tilttek/game-engine` `^0.1.1@dev`, dont `DailySeedDisclosure` implémente le
+  `Contract\SeedDisclosure`.
+
+### Sécurité
+
+- `DailySeedDisclosure`, le `SeedDisclosure` des `Tables` du moteur : le journal d'une table du jour, dont la graine est
+  partagée par tous les joueurs du jour, est refusé à tout lecteur des tables jusqu'à la fin de son jour — un point
+  d'accès qui montre les journaux des tables terminées compris —, là où seule `DailyGames::finishedLog()` le refusait.
+  Un joueur qui avait fini tôt la partie du jour pouvait sinon lire sa graine et chaque tirage des tables encore jouées
+  ce jour-là.
 
 ## 0.1.0-alpha - 2026-11-26
 
