@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=334a33119805f64567b46e0b3f685eb1ce39f24d1975a4224915ed5a540e607e -->
+<!-- phil-dev source-sha256=eda0c25e083e53be3454bbaf9a9407dc12f797c46a2eb7408505920b47cfce1a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,14 @@ Tous les changements notables de `tilttek/mini-games` sont consignés dans ce fi
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-16
 
-La prochaine version est la 0.1.2-alpha.
+### Sécurité
+
+- Exige `tilttek/game-engine` 0.1.2-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Modifié
 
