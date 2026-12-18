@@ -6,6 +6,19 @@ All notable changes to `tilttek/mini-games` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+`DailyGames::finishedLog()` gives `LogPages` instead of a `GameLog`.
+
+### Changed
+
+- `DailyGames::finishedLog()` gives the `LogPages` of `tilttek/game-engine`, the log read a page at a time, no longer
+  the whole `GameLog`; requires `tilttek/game-engine` 0.2.0-alpha.
+
+### Security
+
+- Requires `tilttek/game-engine` 0.2.0-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.3-alpha - 2026-12-16
 
 ### Security
